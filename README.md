@@ -18,7 +18,7 @@ This project investigates and benchmarks **five distinct AI and machine learning
 1. **K-Means Pixel Clustering** (`rgb`, `rgb_xy`, and 3x3 `pooled` features)
 2. **DBSCAN Density-Based Clustering** (`rgb`, `rgb_xy`, and 3x3 `pooled` features)
 3. **MobileNetV2 + PCA + K-Means** (ImageNet CNN feature extraction at `block_3_expand_relu`, 16-component PCA, and K-Means with/without spatial coordinates)
-4. **In-Domain Supervised Random Forest** (12-feature RGB/HSV/spatial/texture/Sobel ensemble trained strictly on official training masks)
+4. **In-Domain Supervised Random Forest** (12-feature RGB/HSV/spatial/texture/Sobel ensemble with disjoint validation hyperparameter tuning and Top-5 / Top-3 feature-selection ablation trained strictly on official training masks)
 5. **Pretrained SegFormer-B0 (Cityscapes) + Confidence-Gated Navigation Safety Mapper** (3.72M-parameter hierarchical vision transformer mapped to four operational safety zones with softmax uncertainty abstention at `tau = 0.60`)
 
 ---
@@ -45,18 +45,23 @@ All five model families were executed deterministically (`SEED = 42`) on the sam
 
 | Model | Paradigm | Pixel Acc | Nav IoU | Obs IoU | Macro mIoU | Obs Recall | Obs F1 | CPU Latency (FPS) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| K-Means (rgb_xy) | Unsupervised (Oracle Align) | 93.63% | 0.925 | 0.558 | 0.742 | 0.654 | 0.656 | 82.5 ms (12.1 FPS) |
-| DBSCAN (pooled) | Unsupervised (Oracle Align) | 85.72% | 0.856 | 0.108 | 0.482 | 0.109 | 0.137 | 159.3 ms (6.3 FPS) |
-| MobileNetV2 + PCA + K-Means | CNN+Unsupervised (Oracle Align) | 85.88% | 0.847 | 0.117 | 0.482 | 0.151 | 0.175 | 430.6 ms (2.3 FPS) |
-| MobileNetV2_XY + PCA + K-Means | CNN+Unsupervised (Oracle Align) | 85.97% | 0.848 | 0.122 | 0.485 | 0.156 | 0.182 | 428.6 ms (2.3 FPS) |
-| Random Forest (12-Feat In-Domain) | In-Domain Supervised | 88.60% | 0.869 | 0.512 | 0.691 | 0.796 | 0.647 | 44.8 ms (22.3 FPS) |
-| SegFormer-B0 (Raw Zero-Shot) | Zero-Shot Pretrained ViT | 95.77% | 0.950 | 0.727 | 0.839 | 0.805 | 0.826 | 76.4 ms (13.1 FPS) |
-| SegFormer-B0 + Safety Gate (0.60) | Zero-Shot ViT + Safety Gate | 95.27% | 0.944 | 0.711 | 0.827 | 0.870 | 0.812 | 86.1 ms (11.6 FPS) |
+| K-Means (rgb_xy) | Unsupervised (Oracle Align) | 93.63% | 0.925 | 0.558 | 0.742 | 0.654 | 0.656 | 94.0 ms (10.6 FPS) |
+| DBSCAN (pooled) | Unsupervised (Oracle Align) | 85.72% | 0.856 | 0.108 | 0.482 | 0.109 | 0.137 | 162.2 ms (6.2 FPS) |
+| MobileNetV2 + PCA + K-Means | CNN+Unsupervised (Oracle Align) | 85.88% | 0.847 | 0.117 | 0.482 | 0.151 | 0.175 | 516.2 ms (1.9 FPS) |
+| MobileNetV2_XY + PCA + K-Means | CNN+Unsupervised (Oracle Align) | 85.97% | 0.848 | 0.122 | 0.485 | 0.156 | 0.182 | 498.2 ms (2.0 FPS) |
+| Random Forest (Tuned 12-Feat) | In-Domain Supervised | 89.78% | 0.884 | 0.516 | 0.700 | 0.756 | 0.653 | 55.8 ms (17.9 FPS) |
+| Random Forest (Top-5 Feat) | In-Domain Supervised (Pruned) | 89.35% | 0.879 | 0.502 | 0.690 | 0.750 | 0.642 | 56.5 ms (17.7 FPS) |
+| SegFormer-B0 (Raw Zero-Shot) | Zero-Shot Pretrained ViT | 95.77% | 0.950 | 0.727 | 0.839 | 0.805 | 0.826 | 85.8 ms (11.7 FPS) |
+| SegFormer-B0 + Safety Gate (0.60) | Zero-Shot ViT + Safety Gate | 95.27% | 0.944 | 0.711 | 0.827 | 0.870 | 0.812 | 97.3 ms (10.3 FPS) |
+
+### Random Forest Hyperparameter Tuning & Feature-Selection Ablation
+- **Validation-Selected Config (25 Disjoint `train` Frames):** `n_estimators=150`, `max_depth=None`, `min_samples_leaf=4` (best validation Macro mIoU `0.646`, trained on 150,000 official pixels in `3.59 s`).
+- **Top-5 Feature Pruning (`Hue, Y_pos, B, Local_Std, Saturation`):** Drops 58% of input features (eliminating Sobel gradients and 3x3 max filters) and cuts training time by 31% (`3.59 s -> 2.48 s`) while retaining **98.7%** of full Macro mIoU (`0.700 -> 0.690`). Pruning further to Top-3 (`Hue, Y_pos, B`) loses texture (`Local_Std`) and `Saturation`, dropping Macro mIoU to `0.642` and Obstacle F1 to `0.580`.
 
 ### Key Experimental Findings
-- **SegFormer-B0 Leads Overall Perception Quality:** Pretrained `SegFormer-B0` achieves **95.77%** pixel accuracy and **0.839** Macro mIoU zero-shot on CPU (13.1 FPS).
+- **SegFormer-B0 Leads Overall Perception Quality:** Pretrained `SegFormer-B0` achieves **95.77%** pixel accuracy and **0.839** Macro mIoU zero-shot on CPU (11.7 FPS).
 - **Confidence Gating Improves Collision Safety:** Applying Manuel's four-category safety gate (`tau = 0.60`) routes **5.33%** of ambiguous pixels into a conservative `Unknown` zone (leaving **83.73%** navigable, **8.67%** obstacle, **2.27%** conditional), boosting **Obstacle Recall from 80.49% to 87.02%** (reaching **93.62%** at `tau = 0.90`).
-- **In-Domain Supervised Random Forest Excels in Speed and Local Taxonomy:** Trained in 2.51 s on 150,000 official training pixels, Random Forest reaches **22.3 FPS** on CPU with **79.62%** true out-of-sample Obstacle Recall and native 4-class separation (Sidewalk F1 **0.773**, Other F1 **0.668**).
+- **In-Domain Supervised Random Forest Excels in Speed and Local Taxonomy:** Tuned Random Forest reaches **17.9 FPS** on CPU with **75.60%** true out-of-sample Obstacle Recall, **0.700** Macro mIoU, and native 4-class separation (Sidewalk F1 **0.806**, Other F1 **0.682**).
 - **Why Classical & Frozen-CNN Clustering Fall Short:** `DBSCAN` collapses over 98% of pixels into a single dominant cluster (Obstacle F1 **0.137**), `K-Means` fractures uniform pavement under tree shadows, and frozen `MobileNetV2 + PCA + K-Means` produces noisy texture clusters (Obstacle F1 **0.175-0.182**).
 
 ---
@@ -70,18 +75,21 @@ FinalProject_AAI-501/
 ├── requirements.txt                        # Reproducible Python dependency list
 ├── .gitignore                              # Excludes .venv, data, cached weights, temp files
 ├── docs/
-│   ├── Final-Project-Report-Team-5.pdf     # APA 7th Edition Technical Report (~10 body pages + Appendix)
+│   ├── Final-Project-Report-Team-5.pdf     # APA 7th Edition Technical Report (10 pages + Appendix A)
 │   ├── Final-Project-Report-Team-5.html    # Source HTML for report compilation
-│   ├── Final-Project-Presentation-Team-5.pptx  # Editable 18-slide team presentation deck
-│   └── Final_Project_Presentation_Script_Team_5.md  # Timed 20-30 min speaking script
+│   ├── Final-Project-Presentation-Team-5.pptx  # Editable 15-slide team presentation deck
+│   └── Final_Project_Presentation_Script_Team_5.md  # Timed ~21-min speaking script (20-30 min rubric)
 └── results/
     ├── AAI501_Final_Project.html           # Rendered HTML export of executed notebook
     ├── experiment_summary.json             # Complete verified metrics artifact
     ├── unified_benchmark_summary.csv       # Cross-model comparison metrics table
-    ├── classical_dev_tuning.csv            # Dev-set hyperparameter sweep results
+    ├── classical_dev_tuning.csv            # Classical clustering dev-set tuning results
     ├── classical_test_eval.csv             # Held-out K-Means & DBSCAN metrics
     ├── mobilenet_kmeans_test_eval.csv      # Held-out MobileNetV2 + K-Means metrics
-    ├── rf_test_eval.csv                    # Held-out Random Forest binary metrics
+    ├── rf_tuning_results.csv               # Random Forest 6-config validation sweep
+    ├── rf_feature_ablation.csv             # Full-12 vs Top-5 vs Top-3 feature ablation
+    ├── rf_test_eval.csv                    # Held-out Tuned Random Forest (12-Feat) metrics
+    ├── rf_top5_test_eval.csv               # Held-out Compact Random Forest (Top-5) metrics
     ├── rf_4class_metrics.csv               # Random Forest 4-class IoU & F1
     ├── rf_feature_importance.csv           # Random Forest Gini feature importances
     ├── segformer_test_eval.csv             # Held-out SegFormer-B0 safety-gated metrics
