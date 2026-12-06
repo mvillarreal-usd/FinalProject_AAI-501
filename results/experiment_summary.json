@@ -1,0 +1,504 @@
+{
+  "dataset": {
+    "train_count": 8539,
+    "test_count": 687,
+    "supplementary_count": 569,
+    "total_count": 9795,
+    "resolution": [
+      1280,
+      480
+    ],
+    "eval_sample_n": 40,
+    "dev_sample_n": 8,
+    "test_class_distribution": [
+      {
+        "Class ID": 0,
+        "Class Name": "Other (Obstacle/BG)",
+        "Pixel Count": 65400768,
+        "Pixel Share (%)": 15.49440502183406,
+        "Images Present": 685,
+        "Image Prevalence (%)": 99.70887918486171
+      },
+      {
+        "Class ID": 1,
+        "Class Name": "Road",
+        "Pixel Count": 76256779,
+        "Pixel Share (%)": 18.066353891845583,
+        "Images Present": 675,
+        "Image Prevalence (%)": 98.2532751091703
+      },
+      {
+        "Class ID": 2,
+        "Class Name": "Sidewalk",
+        "Pixel Count": 240153191,
+        "Pixel Share (%)": 56.89582741046519,
+        "Images Present": 645,
+        "Image Prevalence (%)": 93.88646288209607
+      },
+      {
+        "Class ID": 3,
+        "Class Name": "Cycle_Path",
+        "Pixel Count": 40282062,
+        "Pixel Share (%)": 9.543413675855167,
+        "Images Present": 199,
+        "Image Prevalence (%)": 28.966521106259098
+      }
+    ],
+    "top_test_tags": [
+      [
+        "Sunny",
+        442
+      ],
+      [
+        "Cloudy",
+        151
+      ],
+      [
+        "Normal",
+        56
+      ],
+      [
+        "Sunburst",
+        50
+      ],
+      [
+        "Rainy",
+        42
+      ],
+      [
+        "Crowd",
+        21
+      ],
+      [
+        "Motion Blur",
+        13
+      ],
+      [
+        "Traffic",
+        9
+      ],
+      [
+        "Tilt Over",
+        2
+      ],
+      [
+        "Non-Driveable",
+        1
+      ]
+    ]
+  },
+  "classical_summary": [
+    {
+      "algorithm": "DBSCAN",
+      "mode": "pooled",
+      "parameter": "(0.03, 10)",
+      "runtime_s": 0.15934067251509987,
+      "silhouette": 0.01287709682992029,
+      "davies_bouldin": 1.450448105692332,
+      "effective_clusters": 2.95,
+      "largest_cluster_share": 0.9856842656521646,
+      "pixel_acc": 0.8571858723958334,
+      "nav_iou": 0.8561514033857254,
+      "obs_iou": 0.10769408217142107,
+      "macro_miou": 0.48192274277857317,
+      "obs_f1": 0.13747004068431792
+    },
+    {
+      "algorithm": "DBSCAN",
+      "mode": "rgb",
+      "parameter": "(0.03, 10)",
+      "runtime_s": 0.16440345750015695,
+      "silhouette": 0.1125889921067174,
+      "davies_bouldin": 1.025092855309336,
+      "effective_clusters": 1.8,
+      "largest_cluster_share": 0.9876989124368076,
+      "pixel_acc": 0.8559895833333334,
+      "nav_iou": 0.8552488744536676,
+      "obs_iou": 0.10185099136878825,
+      "macro_miou": 0.4785499329112278,
+      "obs_f1": 0.12126536306904678
+    },
+    {
+      "algorithm": "DBSCAN",
+      "mode": "rgb_xy",
+      "parameter": "(0.06, 10)",
+      "runtime_s": 0.13705743500613607,
+      "silhouette": 0.12324819393048743,
+      "davies_bouldin": 1.0995545332453984,
+      "effective_clusters": 2.275,
+      "largest_cluster_share": 0.9816817753108433,
+      "pixel_acc": 0.8528218587239584,
+      "nav_iou": 0.8522134194975788,
+      "obs_iou": 0.07984616753125023,
+      "macro_miou": 0.4660297935144144,
+      "obs_f1": 0.09841248138230498
+    },
+    {
+      "algorithm": "KMeans",
+      "mode": "pooled",
+      "parameter": "3",
+      "runtime_s": 0.04007710249570664,
+      "silhouette": 0.27175527707674196,
+      "davies_bouldin": 1.4246268950928842,
+      "effective_clusters": 3.0,
+      "largest_cluster_share": 0.4908345540364583,
+      "pixel_acc": 0.874310302734375,
+      "nav_iou": 0.8617642301777758,
+      "obs_iou": 0.2172456289260125,
+      "macro_miou": 0.5395049295518942,
+      "obs_f1": 0.27618540620067283
+    },
+    {
+      "algorithm": "KMeans",
+      "mode": "rgb",
+      "parameter": "3",
+      "runtime_s": 0.04256618499639444,
+      "silhouette": 0.30885389387711354,
+      "davies_bouldin": 1.3106153059264627,
+      "effective_clusters": 3.0,
+      "largest_cluster_share": 0.4900166829427083,
+      "pixel_acc": 0.87958984375,
+      "nav_iou": 0.868775396401473,
+      "obs_iou": 0.23207095480364023,
+      "macro_miou": 0.5504231756025566,
+      "obs_f1": 0.2868975980446065
+    },
+    {
+      "algorithm": "KMeans",
+      "mode": "rgb_xy",
+      "parameter": "8",
+      "runtime_s": 0.08253084000898525,
+      "silhouette": 0.3714383985675255,
+      "davies_bouldin": 0.9050402921600469,
+      "effective_clusters": 8.0,
+      "largest_cluster_share": 0.19307454427083331,
+      "pixel_acc": 0.936328125,
+      "nav_iou": 0.9254471661548619,
+      "obs_iou": 0.5580551542545541,
+      "macro_miou": 0.741751160204708,
+      "obs_f1": 0.6561410793213175
+    }
+  ],
+  "mobilenet_summary": [
+    {
+      "model_family": "MobileNetV2+KMeans (CNN)",
+      "test_idx": 342.525,
+      "runtime_s": 0.430601225013379,
+      "explained_var": 0.7774277654091987,
+      "silhouette": 0.19092306113025276,
+      "davies_bouldin": 1.9145188665995636,
+      "coverage": 0.9999999999999998,
+      "effective_clusters": 5.0,
+      "largest_cluster_share": 0.5436564127604167,
+      "pixel_acc": 0.8588116455078124,
+      "nav_iou": 0.8471564193095322,
+      "obs_iou": 0.1173343597981948,
+      "macro_miou": 0.48224538955386337,
+      "obs_precision": 0.27717321982502985,
+      "obs_recall": 0.15103580112063017,
+      "obs_f1": 0.17516778235511038
+    },
+    {
+      "model_family": "MobileNetV2+KMeans (CNN_XY)",
+      "test_idx": 342.525,
+      "runtime_s": 0.4285668224998517,
+      "explained_var": 0.7774277654091987,
+      "silhouette": 0.19480409200492937,
+      "davies_bouldin": 1.907791477602138,
+      "coverage": 0.9999999999999998,
+      "effective_clusters": 5.0,
+      "largest_cluster_share": 0.5493448893229166,
+      "pixel_acc": 0.859664103190104,
+      "nav_iou": 0.8475985962631274,
+      "obs_iou": 0.1216954068703174,
+      "macro_miou": 0.48464700156672225,
+      "obs_precision": 0.29091505665639217,
+      "obs_recall": 0.15630797352087317,
+      "obs_f1": 0.181657440665323
+    }
+  ],
+  "rf_train_secs": 2.507640299969353,
+  "rf_4class": [
+    {
+      "Class": "Other (Obstacle/BG)",
+      "IoU": 0.501884121624457,
+      "F1-Score": 0.6683393404300895
+    },
+    {
+      "Class": "Road",
+      "IoU": 0.2555768745765729,
+      "F1-Score": 0.40710669294982504
+    },
+    {
+      "Class": "Sidewalk",
+      "IoU": 0.6296496959735798,
+      "F1-Score": 0.7727423844882401
+    },
+    {
+      "Class": "Cycle_Path",
+      "IoU": 0.32643294064340733,
+      "F1-Score": 0.49219667371207754
+    }
+  ],
+  "rf_feature_importance": [
+    {
+      "Feature": "Hue",
+      "Importance": 0.23347616018143127
+    },
+    {
+      "Feature": "Y_pos",
+      "Importance": 0.11734969345740394
+    },
+    {
+      "Feature": "Saturation",
+      "Importance": 0.10447220384081775
+    },
+    {
+      "Feature": "B",
+      "Importance": 0.10077271247299845
+    },
+    {
+      "Feature": "Local_Std",
+      "Importance": 0.07725506386270638
+    },
+    {
+      "Feature": "R",
+      "Importance": 0.06262895206056186
+    },
+    {
+      "Feature": "G",
+      "Importance": 0.06188673055082827
+    },
+    {
+      "Feature": "Value",
+      "Importance": 0.059086639791121685
+    },
+    {
+      "Feature": "X_pos",
+      "Importance": 0.05646994514160798
+    },
+    {
+      "Feature": "Local_Mean",
+      "Importance": 0.055549845673816586
+    },
+    {
+      "Feature": "Sobel_Edge",
+      "Importance": 0.03606531772171111
+    },
+    {
+      "Feature": "Local_Max",
+      "Importance": 0.034986735244994835
+    }
+  ],
+  "rf_confusion_matrix": [
+    [
+      0.7334587080948487,
+      0.088556827473426,
+      0.14706459525756338,
+      0.030919869174161896
+    ],
+    [
+      0.28188274713754186,
+      0.5311992517524206,
+      0.1695890805188398,
+      0.017328920591197814
+    ],
+    [
+      0.051688251491862715,
+      0.1723146745690815,
+      0.7212147107054948,
+      0.054782363233560956
+    ],
+    [
+      0.05875851115773208,
+      0.16798034049996513,
+      0.3403175352653013,
+      0.4329436130770015
+    ]
+  ],
+  "segformer_zone_shares": {
+    "navigable_pct": 83.73008219401041,
+    "obstacle_pct": 8.6723388671875,
+    "conditional_pct": 2.2681193033854163,
+    "unknown_pct": 5.329459635416667,
+    "mean_confidence": 0.9402671083807945,
+    "mean_runtime_s": 0.08614449999004137,
+    "mean_fps": 11.608402162826458,
+    "worst_case": {
+      "test_idx": 158,
+      "filename": "1-HQ-2023x5x31-13_25_22.jpg",
+      "obs_f1": 0.16806722689075632,
+      "nav_iou": 0.9849919311457773,
+      "unknown_pct": 1.408203125
+    },
+    "best_case": {
+      "test_idx": 562,
+      "filename": "404-HQ-2022x6x1-10_56_47.jpg",
+      "obs_f1": 0.9768130640790714,
+      "nav_iou": 0.9837061198790584,
+      "unknown_pct": 6.492350260416667
+    }
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.5,
+      "pixel_acc": 0.9583989664713541,
+      "nav_iou": 0.950608935733538,
+      "obs_iou": 0.7370719022062147,
+      "macro_miou": 0.8438404189698765,
+      "obs_precision": 0.8633521222837943,
+      "obs_recall": 0.8414601932024943,
+      "obs_f1": 0.8331839129876932,
+      "unknown_pct": 2.4680989583333335,
+      "nav_pct": 85.17864583333332
+    },
+    {
+      "threshold": 0.6,
+      "pixel_acc": 0.9527333170572918,
+      "nav_iou": 0.9437283027154482,
+      "obs_iou": 0.7112384266718447,
+      "macro_miou": 0.8274833646936465,
+      "obs_precision": 0.799883293728013,
+      "obs_recall": 0.8701939779783728,
+      "obs_f1": 0.8116045593609631,
+      "unknown_pct": 5.329459635416667,
+      "nav_pct": 83.73008219401041
+    },
+    {
+      "threshold": 0.7,
+      "pixel_acc": 0.9446981608072917,
+      "nav_iou": 0.9336863858449794,
+      "obs_iou": 0.6899564241770996,
+      "macro_miou": 0.8118214050110396,
+      "obs_precision": 0.7548934184870693,
+      "obs_recall": 0.8962947216565208,
+      "obs_f1": 0.7945128299459012,
+      "unknown_pct": 8.391373697916666,
+      "nav_pct": 82.10579020182293
+    },
+    {
+      "threshold": 0.8,
+      "pixel_acc": 0.931014404296875,
+      "nav_iou": 0.9165244115101313,
+      "obs_iou": 0.65810851378695,
+      "macro_miou": 0.7873164626485407,
+      "obs_precision": 0.7039077551124915,
+      "obs_recall": 0.9183836739980382,
+      "obs_f1": 0.7687611875913376,
+      "unknown_pct": 11.937626139322917,
+      "nav_pct": 80.03036702473959
+    },
+    {
+      "threshold": 0.9,
+      "pixel_acc": 0.9047229817708333,
+      "nav_iou": 0.8833708622832155,
+      "obs_iou": 0.6002122288188423,
+      "macro_miou": 0.741791545551029,
+      "obs_precision": 0.6301674410621143,
+      "obs_recall": 0.9361651939172283,
+      "obs_f1": 0.7220626782583413,
+      "unknown_pct": 16.925537109375,
+      "nav_pct": 76.83796793619793
+    }
+  ],
+  "unified_benchmark": [
+    {
+      "model_label": "K-Means (rgb_xy)",
+      "paradigm": "Unsupervised (Oracle Align)",
+      "pixel_acc": 0.936328125,
+      "nav_iou": 0.9254471661548621,
+      "obs_iou": 0.558055154254554,
+      "macro_miou": 0.741751160204708,
+      "obs_precision": 0.6767212425168367,
+      "obs_recall": 0.6536026548306688,
+      "obs_f1": 0.6561410793213173,
+      "runtime_s": 0.08253084000898525,
+      "runtime_std": 0.013500768676794773,
+      "fps_est": 12.1166826834552
+    },
+    {
+      "model_label": "DBSCAN (pooled)",
+      "paradigm": "Unsupervised (Oracle Align)",
+      "pixel_acc": 0.8571858723958334,
+      "nav_iou": 0.8561514033857254,
+      "obs_iou": 0.1076940821714211,
+      "macro_miou": 0.48192274277857317,
+      "obs_precision": 0.6406922672993565,
+      "obs_recall": 0.10889747740295297,
+      "obs_f1": 0.13747004068431792,
+      "runtime_s": 0.15934067251509987,
+      "runtime_std": 0.03776227483696184,
+      "fps_est": 6.2758615500318005
+    },
+    {
+      "model_label": "MobileNetV2 + PCA + K-Means",
+      "paradigm": "CNN+Unsupervised (Oracle Align)",
+      "pixel_acc": 0.8588116455078124,
+      "nav_iou": 0.8471564193095322,
+      "obs_iou": 0.1173343597981948,
+      "macro_miou": 0.48224538955386337,
+      "obs_precision": 0.27717321982502985,
+      "obs_recall": 0.15103580112063017,
+      "obs_f1": 0.17516778235511038,
+      "runtime_s": 0.430601225013379,
+      "runtime_std": 0.0253880918242322,
+      "fps_est": 2.3223343128357503
+    },
+    {
+      "model_label": "MobileNetV2_XY + PCA + K-Means",
+      "paradigm": "CNN+Unsupervised (Oracle Align)",
+      "pixel_acc": 0.859664103190104,
+      "nav_iou": 0.8475985962631274,
+      "obs_iou": 0.1216954068703174,
+      "macro_miou": 0.48464700156672225,
+      "obs_precision": 0.29091505665639217,
+      "obs_recall": 0.15630797352087317,
+      "obs_f1": 0.181657440665323,
+      "runtime_s": 0.4285668224998517,
+      "runtime_std": 0.02108760894725646,
+      "fps_est": 2.33335841109822
+    },
+    {
+      "model_label": "Random Forest (12-Feat In-Domain)",
+      "paradigm": "In-Domain Supervised",
+      "pixel_acc": 0.8860217692057292,
+      "nav_iou": 0.8694874086196712,
+      "obs_iou": 0.5118407699083305,
+      "macro_miou": 0.6906640892640008,
+      "obs_precision": 0.6115708934084563,
+      "obs_recall": 0.7962025116795007,
+      "obs_f1": 0.6470064682389327,
+      "runtime_s": 0.04476994749275036,
+      "runtime_std": 0.003935410121705081,
+      "fps_est": 22.33641216889063
+    },
+    {
+      "model_label": "SegFormer-B0 (Raw Zero-Shot)",
+      "paradigm": "Zero-Shot Pretrained ViT",
+      "pixel_acc": 0.9576541341145836,
+      "nav_iou": 0.9499700611825853,
+      "obs_iou": 0.7272039509912582,
+      "macro_miou": 0.8385870060869222,
+      "obs_precision": 0.8973170979849175,
+      "obs_recall": 0.8048587648648876,
+      "obs_f1": 0.8258975523384929,
+      "runtime_s": 0.07638203749083913,
+      "runtime_std": 0.003523138712381707,
+      "fps_est": 13.092083333163805
+    },
+    {
+      "model_label": "SegFormer-B0 + Safety Gate (0.60)",
+      "paradigm": "Zero-Shot ViT + Safety Gate",
+      "pixel_acc": 0.9527333170572916,
+      "nav_iou": 0.9437283027154484,
+      "obs_iou": 0.7112384266718448,
+      "macro_miou": 0.8274833646936463,
+      "obs_precision": 0.799883293728013,
+      "obs_recall": 0.8701939779783731,
+      "obs_f1": 0.8116045593609629,
+      "runtime_s": 0.08614449999004137,
+      "runtime_std": 0.004052712323640555,
+      "fps_est": 11.608402162691702
+    }
+  ]
+}

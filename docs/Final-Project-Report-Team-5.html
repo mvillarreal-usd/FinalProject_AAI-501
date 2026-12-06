@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI-Based Semantic Segmentation for Autonomous Mobile Robot Navigation</title>
+<style>
+@page {
+    size: letter;
+    margin: 0.72in 0.78in 0.72in 0.78in;
+    @top-left {
+        content: "SEMANTIC SEGMENTATION FOR MOBILE ROBOT NAVIGATION";
+        font-family: "Times New Roman", Times, serif;
+        font-size: 9.5pt;
+        color: #475569;
+    }
+    @top-right {
+        content: counter(page);
+        font-family: "Times New Roman", Times, serif;
+        font-size: 10pt;
+        color: #1e293b;
+    }
+}
+@page :first {
+    @top-left {
+        content: "Running head: SEMANTIC SEGMENTATION FOR MOBILE ROBOT NAVIGATION";
+        font-family: "Times New Roman", Times, serif;
+        font-size: 9.5pt;
+        color: #475569;
+    }
+}
+body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 10.2pt;
+    line-height: 1.38;
+    color: #1a202c;
+    margin: 0;
+}
+.title-page {
+    text-align: center;
+    padding-top: 1.4in;
+    page-break-after: always;
+}
+.title-page h1 {
+    font-size: 14.5pt;
+    font-weight: bold;
+    color: #0f2c59;
+    border: none;
+    margin-bottom: 22px;
+    line-height: 1.35;
+}
+.title-meta {
+    font-size: 11.5pt;
+    line-height: 1.8;
+    margin-bottom: 1.1in;
+}
+.author-note {
+    text-align: left;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 12px;
+    margin-top: 0.6in;
+    font-size: 10pt;
+    line-height: 1.45;
+}
+.author-note h3 {
+    text-align: center;
+    font-size: 10.5pt;
+    margin-top: 0;
+    margin-bottom: 6px;
+}
+.abstract-page {
+    page-break-after: always;
+}
+.abstract-page h1 {
+    text-align: center;
+    font-size: 12.5pt;
+    border: none;
+    margin-top: 0;
+}
+.keywords {
+    margin-top: 14px;
+    font-size: 10.5pt;
+}
+h1.paper-title {
+    font-size: 14pt;
+    text-align: center;
+    color: #0f2c59;
+    margin-top: 0;
+    margin-bottom: 10px;
+    border-bottom: 1.5px solid #0f2c59;
+    padding-bottom: 6px;
+}
+h2 {
+    font-size: 12pt;
+    color: #0f2c59;
+    margin-top: 14px;
+    margin-bottom: 5px;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+h3 {
+    font-size: 11pt;
+    color: #1e3a5f;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+p {
+    text-align: justify;
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+.indent {
+    text-indent: 0.35in;
+}
+.eq-box {
+    text-align: center;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 10.5pt;
+    background: #f8fafc;
+    border-left: 3px solid #0d9488;
+    padding: 5px 10px;
+    margin: 7px 0.3in;
+    break-inside: avoid;
+}
+.callout {
+    background: #f8fafc;
+    border-left: 3.5px solid #0f2c59;
+    padding: 7px 12px;
+    margin: 9px 0;
+    font-size: 10.2pt;
+    break-inside: avoid;
+}
+.table-wrap {
+    margin: 7px 0 10px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+.table-cap {
+    text-align: left;
+    font-size: 9.5pt;
+    margin-bottom: 3px;
+    color: #0f2c59;
+    break-after: avoid;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 8.5pt;
+}
+th, td {
+    border-top: 1px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 4.5px 5.5px;
+    text-align: left;
+    vertical-align: top;
+}
+thead th {
+    border-top: 1.8px solid #0f2c59;
+    border-bottom: 1.3px solid #0f2c59;
+    background: #f1f5f9;
+    color: #0f2c59;
+    font-weight: bold;
+}
+tbody tr:last-child td {
+    border-bottom: 1.8px solid #0f2c59;
+}
+.fig-block {
+    margin: 9px 0 11px 0;
+    text-align: center;
+    break-inside: avoid;
+}
+.fig-block img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #e2e8f0;
+}
+.fig-cap {
+    text-align: left;
+    font-size: 9.3pt;
+    color: #334155;
+    margin-top: 4px;
+    line-height: 1.35;
+}
+.page-break {
+    page-break-before: always;
+}
+.ref-item {
+    padding-left: 0.45in;
+    text-indent: -0.45in;
+    margin-bottom: 6px;
+    font-size: 10pt;
+    text-align: left;
+}
+code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9pt;
+    background: #eef2f7;
+    padding: 0.5px 3px;
+    border-radius: 2px;
+}
+ul, ol {
+    margin-top: 3px;
+    margin-bottom: 8px;
+    padding-left: 22px;
+}
+li {
+    margin-bottom: 3px;
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: APA 7 TITLE PAGE ==================== -->
+<div class="title-page">
+  <h1>AI-Based Semantic Segmentation for Autonomous Mobile Robot Navigation:<br>
+  A Comparative Study of Unsupervised Clustering, In-Domain Ensembles,<br>
+  and Confidence-Gated Vision Transformers</h1>
+
+  <div class="title-meta">
+    <strong>Manuel Amadeo Villarreal</strong> and <strong>Anthony S. Candelas</strong><br>
+    AAI-501 Group 5<br>
+    Shiley-Marcos School of Engineering, University of San Diego<br>
+    AAI-501: Introduction to Artificial Intelligence and Machine Learning<br>
+    Dr. Andrew Van Benschoten<br>
+    December 7, 2026
+  </div>
+
+  <div class="author-note">
+    <h3>Author Note</h3>
+    <p>This technical report was prepared by Group 5 for AAI-501 at the University of San Diego. Project conceptualization, repository creation, and core unsupervised and deep segmentation prototypes were initiated and led by Manuel Amadeo Villarreal; reproducibility hardening, ground-truth validation, in-domain supervised benchmarking, and technical report synthesis were completed collaboratively with Anthony S. Candelas. Detailed individual contributions for all assigned team members are documented in Appendix A.</p>
+    <p><strong>Public GitHub Repository:</strong> https://github.com/mvillarreal-usd/FinalProject_AAI-501</p>
+    <p><strong>AI Tool Disclosure:</strong> In accordance with University of San Diego academic integrity guidelines, Google Gemini was used for code refactoring review, PEP 8 formatting checks, and prose clarity editing. All experimental runs, statistical computations, visual audits, and engineering conclusions were executed and verified directly by the authors.</p>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: ABSTRACT ==================== -->
+<div class="abstract-page">
+  <h1>Abstract</h1>
+  <p>Autonomous sidewalk delivery robots must reliably distinguish navigable corridors from static and dynamic obstacles using low-mounted, wide-aspect RGB cameras under variable outdoor lighting, shadows, and pedestrian traffic. This study conducts a reproducible, five-paradigm experimental comparison on the Istanbul Technical University Mobile Robot Segmentation Dataset (9,795 annotated 1280 x 480 frames partitioned into official non-overlapping area-based splits: 8,539 training, 687 held-out test, and 569 supplementary frames across four semantic classes: Other/Obstacle, Road, Sidewalk, and Cycle_Path). We compare two classical unsupervised clusterers (K-Means and DBSCAN across RGB, RGB+XY, and 3x3 max-pooled descriptors), a deep feature-extraction clustering hybrid (ImageNet-pretrained MobileNetV2 with 16-component PCA and K-Means), an in-domain supervised pixel ensemble (12-feature Random Forest trained on 150,000 official training pixels), and a zero-shot hierarchical vision transformer (pretrained SegFormer-B0 Cityscapes) augmented with a four-category confidence-gated navigation safety mapper. Evaluated deterministically on 40 geographically separated test frames, DBSCAN collapses more than 98% of pixels into a single cluster (Obstacle F1 = 0.137), and frozen MobileNetV2+K-Means yields speckled texture regions (Obstacle F1 = 0.182). In-domain Random Forest achieves the highest CPU throughput (22.3 FPS) with 79.6% out-of-sample Obstacle Recall and native 4-class calibration (Sidewalk F1 = 0.773). Zero-shot SegFormer-B0 achieves the strongest overall segmentation quality (95.77% accuracy, 0.839 Macro mIoU at 13.1 FPS on CPU), while activating the softmax confidence safety gate (tau = 0.60) routes 5.33% of ambiguous pixels into a conservative Unknown abstention zone and lifts Obstacle Recall from 80.49% to 87.02% (and 93.62% at tau = 0.90). These findings support a phased edge deployment roadmap pairing domain fine-tuned SegFormer-B0 with confidence-gated safety shielding.</p>
+
+  <div class="keywords">
+    <em>Keywords:</em> autonomous mobile robots, semantic segmentation, K-Means, DBSCAN, MobileNetV2, Random Forest, SegFormer, confidence gating, collision avoidance
+  </div>
+</div>
+
+<!-- ==================== BODY PAGES (~9-10 PAGES) ==================== -->
+<h1 class="paper-title">AI-Based Semantic Segmentation for Autonomous Mobile Robot Navigation</h1>
+
+<h2>1. Introduction, Problem Definition, and Project Scope</h2>
+<p class="indent">Autonomous mobile robots (AMRs) deployed for last-mile campus and urban delivery operate in far less structured environments than factory automated guided vehicles. Sidewalks contain dappled tree shadows, uneven brick textures, tactile paving strips, bicycles, parked scooters, pedestrians, curbs, and dedicated cycle lanes. From an organizational and commercial engineering standpoint, perception errors carry asymmetric costs: classifying a navigable tile as cautious slightly slows delivery throughput, whereas failing to segment a low bollard, curb drop-off, or pedestrian foot (a false negative on obstacles) risks physical collision, hardware damage, and public safety liability. High-end 3D LiDAR suites mitigate these hazards but inflate per-unit bill-of-materials cost for compact sidewalk fleets, creating strong economic demand for dependable monocular RGB semantic segmentation capable of running near real time on constrained edge hardware.</p>
+
+<p class="indent">The primary objective of this capstone investigation is to design, implement, and rigorously evaluate an end-to-end computer vision perception benchmark comparing classical unsupervised machine learning, neural feature clustering, in-domain supervised learning, and pretrained deep semantic segmentation on authentic mobile robot navigation imagery. Specifically, our research addresses four applied engineering questions: (1) Can label-free unsupervised pixel clustering (K-Means and DBSCAN) reliably separate traversable sidewalks from obstacles under outdoor shadows? (2) Does replacing raw RGB channels with frozen ImageNet convolutional feature maps (MobileNetV2) improve unsupervised region separation? (3) How does a fast, lightweight in-domain supervised Random Forest trained on local robot masks compare against a zero-shot pretrained Vision Transformer (SegFormer-B0 trained on Cityscapes) across both collision-safety recall and CPU throughput? (4) How effectively does a softmax confidence abstention gate mitigate cross-domain errors when deploying a car-dashcam foundation model on a low-mounted sidewalk robot?</p>
+
+<p class="indent">This project synthesizes core AAI-501 curriculum pillars across Modules 2 through 7: data hygiene and leakage-free splitting, unsupervised clustering and internal cluster validation (Module 3), supervised ensemble classification and feature importance analysis (Modules 3 and 4), dimensionality reduction via PCA, convolutional representations and transfer learning (Module 6), and uncertainty-aware safety mapping that directly interfaces with sequential decision-making and action shielding (Module 7).</p>
+
+<h2>2. Literature Review and Algorithmic Provenance</h2>
+<p class="indent">Semantic segmentation and region partitioning in robotics have evolved across three major technical eras, each represented in our experimental design. In the classical unsupervised era, MacQueen (1967) and Lloyd (1982) formalized K-Means centroid partitioning by minimizing within-cluster squared Euclidean distortion, while Ester et al. (1996) introduced DBSCAN to discover arbitrarily shaped dense regions and isolate boundary noise without pre-specifying cluster count <em>k</em>. Because unsupervised partitions lack semantic class labels, internal geometric metrics such as the Silhouette Coefficient (Rousseeuw, 1987) and the Davies-Bouldin Index (Davies &amp; Bouldin, 1979) became standard tools for evaluating compactness and separation. However, pixel-level color clustering struggles on natural outdoor scenes where illumination gradients alter chromatic values across a single uniform surface.</p>
+
+<p class="indent">In the supervised tabular and classical feature-engineering era, Breiman (2001) established Random Forests as robust ensembles of decorrelated decision trees resilient to nonlinear feature interactions and high-dimensional noise. Combined with multi-space color descriptors (RGB and HSV), vertical perspective coordinates, local texture variance, and Sobel edge gradients, Random Forests provide interpretable, low-latency supervised pixel classification suitable for CPU-only robotics benchmarks.</p>
+
+<p class="indent">Modern urban scene understanding shifted decisively toward deep hierarchical representations. Sandler et al. (2018) introduced MobileNetV2, pairing depthwise separable convolutions with inverted residual linear bottlenecks to deliver rich visual feature maps with minimal parameter overhead for mobile devices. For dense pixel-level prediction, Cordts et al. (2016) released the Cityscapes urban driving benchmark (19 semantic classes), accelerating encoder-decoder segmentation architectures. Most notably, Xie et al. (2021) introduced SegFormer, which replaces heavy convolutional decoders and fixed positional encodings with a hierarchical Mix Transformer (MiT) encoder generating multi-scale features and a lightweight All-MLP decoder. SegFormer-B0 contains only 3.72 million parameters yet achieves strong zero-shot robustness across shifted image resolutions and outdoor lighting conditions.</p>
+
+<div class="callout">
+  <strong>Adaptation vs. Novel Synthesis:</strong> Rather than claiming a new deep backbone from scratch, our team systematically adapted five established published algorithms (K-Means, DBSCAN, MobileNetV2 + PCA, Random Forest, and pretrained SegFormer-B0) and engineered two original system-level contributions tailored to autonomous sidewalk delivery: (a) a <strong>four-category confidence-gated robotic navigation safety mapper</strong> translating 19 Cityscapes classes and pixel-wise softmax uncertainty into actionable control zones (Potentially Navigable, Potential Obstacle, Conditional Terrain, and conservative Unknown abstention); and (b) a <strong>unified area-based ground-truth evaluation harness</strong> exposing internal-vs-external metric divergences and cross-domain failure modes across all five paradigms on identical held-out frames.
+</div>
+
+<h2>3. Dataset Characterization, Preparation, and Exploratory Data Analysis</h2>
+<p class="indent">Experiments use the publicly available Mobile Robot Segmentation Dataset hosted on Kaggle (Berkanhoke, 2025), recorded by an autonomous campus delivery robot operating at Istanbul Technical University (ITU). Raw camera captures of <code>1280 x 720</code> pixels undergo a deterministic top sky crop (<code>top_pixel_cut = 240</code>), producing 9,795 wide-aspect navigation frames of resolution <code>1280 x 480</code> (aspect ratio 8:3). Every frame is paired 1-to-1 with an 8-bit integer pixel-level semantic segmentation mask across four ground-truth categories defined in <code>definitions.json</code>: <code>0 = Other</code> (obstacles, pedestrians, bollards, buildings, vegetation, and non-drivable background), <code>1 = Road</code>, <code>2 = Sidewalk</code>, and <code>3 = Cycle_Path</code>.</p>
+
+<p class="indent">A critical methodological safeguard in our final pipeline was adopting the dataset's official geographically separated partitions rather than a random frame shuffle. Sequential frames captured seconds apart along the same walkway exhibit near-identical textures and lighting; random frame-level splits therefore leak corridor appearance from training into test evaluation. By strictly using <code>train</code> (<code>ITU-V7-DEV-V2</code>, 8,539 frames) for development tuning and supervised fitting, and <code>test</code> (<code>ITU-AREA-BASED-TEST-DATASET V2</code>, 687 frames from distinct geographic areas) for final evaluation, every reported supervised metric reflects true spatial generalization. The remaining 569 frames belong to the auxiliary <code>supplementary</code> waypoint-sampled split.</p>
+
+<div class="table-wrap">
+  <div class="table-cap"><strong>Table 1.</strong> <em>Official Held-Out Test Split Ground-Truth Class Distribution (687 Masks, 422,092,800 Pixels)</em></div>
+  <table>
+  <thead>
+    <tr>
+      <th>Class ID</th>
+      <th>Semantic Label</th>
+      <th>Total Pixels</th>
+      <th>Pixel Share (%)</th>
+      <th>Image Prevalence</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>0</td><td><strong>Other (Obstacle/BG)</strong></td><td>65,400,768</td><td>15.49%</td><td>685 / 687 (99.7%)</td></tr>
+<tr><td>1</td><td><strong>Road</strong></td><td>76,256,779</td><td>18.07%</td><td>675 / 687 (98.3%)</td></tr>
+<tr><td>2</td><td><strong>Sidewalk</strong></td><td>240,153,191</td><td>56.90%</td><td>645 / 687 (93.9%)</td></tr>
+<tr><td>3</td><td><strong>Cycle_Path</strong></td><td>40,282,062</td><td>9.54%</td><td>199 / 687 (29.0%)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p class="indent">As shown in Table 1 and Figures 1 and 2, the dataset exhibits marked class imbalance characteristic of sidewalk delivery cameras: navigable surfaces together represent 84.51% of test pixels (Sidewalk 56.90%, Road 18.07%, Cycle_Path 9.54%), whereas obstacles and background (<code>Other</code>) occupy only 15.49% of pixels despite appearing in 99.7% of frames. Consequently, raw pixel accuracy alone can be deceptively high: a trivial classifier predicting every pixel as navigable would score 84.51% pixel accuracy while missing every obstacle. Furthermore, metadata tags in <code>test/data_file.json</code> confirm diverse environmental stressors across the 687 test frames, including <code>Sunny</code> (442 frames with harsh tree shadows), <code>Cloudy</code> (151), <code>Normal</code> (56), <code>Sunburst</code> lens glare (50), <code>Rainy</code> wet reflections (42), <code>Crowd</code> (21), and <code>Motion Blur</code> (13). Normalized RGB density curves (Figure 2C) display broad mid-tone overlap (0.30-0.65) with a sharp bright specular spike near 1.0 caused by sunlit pavement and glare.</p>
+
+<div class="fig-block">
+  <img src="../results/figures/fig1_eda_samples_and_masks.png" alt="Representative mobile robot camera frames and official ground-truth masks">
+  <div class="fig-cap"><strong>Figure 1.</strong> Representative held-out camera frames (1280 x 480) paired with official pixel-level ground-truth masks illustrating shadows, tactile paving, bollards, scooters, cycle paths, and lens sunburst glare.</div>
+</div>
+
+<div class="fig-block">
+  <img src="../results/figures/fig2_eda_distributions.png" alt="EDA distributions of class balance, condition tags, and RGB histograms">
+  <div class="fig-cap"><strong>Figure 2.</strong> Exploratory data analysis across the official test split: (A) severe class imbalance favoring Sidewalk pixels, (B) operating condition frequency tags from dataset metadata, and (C) overlapping normalized RGB channel distributions with glare saturation near 1.0.</div>
+</div>
+
+<h2>4. AI and Machine Learning Algorithm Theory and Experimental Design</h2>
+<p class="indent">All experiments were anchored at <code>SEED = 42</code> using IEEE 754 <code>float64</code> metric arithmetic with denominator epsilon guards (<code>1e-12</code>) and finite-value assertions. To establish a rigorous, apples-to-apples comparison within reproducible CPU budgets, all five model families were evaluated on the same uniformly spaced sample of 40 held-out frames from the geographically separated <code>test</code> split, while classical hyperparameters were tuned strictly on 8 official <code>train</code> development frames.</p>
+
+<h3>4.1 Classical Unsupervised Clustering: K-Means and DBSCAN</h3>
+<p class="indent">To keep pairwise distance calculations tractable on CPU, classical clusterers operate on <code>128 x 96</code> frames (12,288 pixels/frame) across three engineered representations: raw normalized <code>rgb</code> (3D), <code>rgb_xy</code> appending normalized spatial coordinates weighted by <code>alpha = 0.5</code> (5D), and <code>pooled</code> applying a 3x3 channel-wise local maximum filter (3D). K-Means partitions pixels <em>x<sub>i</sub></em> into <em>k</em> clusters {<em>C<sub>1</sub>, ..., C<sub>k</sub></em>} by minimizing within-cluster squared Euclidean error (<code>n_init = 10</code>):</p>
+<div class="eq-box">J = &Sigma;<sub>j=1..k</sub> &Sigma;<sub>x<sub>i</sub> &isin; C<sub>j</sub></sub> || x<sub>i</sub> - &mu;<sub>j</sub> ||<sub>2</sub><sup>2</sup></div>
+
+<p class="indent">DBSCAN groups points residing within Euclidean radius <code>eps</code> containing at least <code>min_samples = 10</code> neighbors, expanding density-reachable chains and marking isolated pixels as noise (<code>-1</code>). On development frames, we swept <code>k &isin; {3, 5, 8}</code> for K-Means and <code>eps &isin; {0.03, 0.06, 0.10}</code> for DBSCAN, selecting the highest-Silhouette setting achieving at least 80% non-noise coverage. Internal validity is evaluated in the common <code>rgb_xy</code> space using Silhouette <em>s(i) = (b(i) - a(i)) / max(a(i), b(i))</em> and the Davies-Bouldin ratio of intra-cluster scatter to inter-cluster centroid separation, alongside explicit <code>effective_clusters</code> and <code>largest_cluster_share</code> collapse diagnostics.</p>
+
+<h3>4.2 Deep Feature Extraction + Unsupervised Clustering (MobileNetV2 + PCA + K-Means)</h3>
+<p class="indent">To test whether pretrained convolutional features produce better unsupervised object grouping than raw pixel color, frames are resized to <code>512 x 192</code> (preserving the native 8:3 aspect ratio) and passed through frozen ImageNet-pretrained <code>MobileNetV2</code> up to intermediate layer <code>block_3_expand_relu</code> (21,040 parameters), yielding spatial activation tensors of shape <code>48 x 128 x 144</code> (6,144 spatial locations x 144 channels). Features are standardized to zero mean and unit variance and compressed via Principal Component Analysis (PCA) to 16 components (retaining 77.74% average variance), then partitioned with K-Means (<code>k = 5</code>) both without spatial coordinates (<code>CNN</code>) and with scaled coordinates (<code>CNN_XY</code>, <code>spatial_weight = 2.0</code>) before nearest-neighbor upsampling to <code>1280 x 480</code>.</p>
+
+<h3>4.3 In-Domain Supervised Random Forest Pixel Classifier</h3>
+<p class="indent">To quantify the value of in-domain supervision using lightweight tabular ML, we extract a 12-dimensional feature vector per pixel at <code>128 x 96</code>: RGB channels (3), HSV hue/saturation/value channels (3), normalized <code>(X, Y)</code> perspective coordinates (2), 5x5 local luminance mean and texture standard deviation (2), Sobel gradient edge magnitude (1), and 3x3 local maximum luminance (1). We sample 600 pixels per image across 250 official <code>train</code> frames (150,000 labeled training pixels) and train a <code>RandomForestClassifier</code> (120 trees, <code>max_depth = 16</code>, <code>min_samples_leaf = 8</code>, <code>class_weight = "balanced_subsample"</code>) minimizing weighted Gini impurity across all four ground-truth classes in 2.51 seconds. Predictions are upsampled to <code>1280 x 480</code> and evaluated strictly out-of-sample on both binary navigability and full 4-class classification.</p>
+
+<h3>4.4 Zero-Shot Pretrained SegFormer-B0 and Confidence-Gated Safety Mapper</h3>
+<p class="indent">Our deep semantic segmentation model leverages pretrained <code>nvidia/segformer-b0-finetuned-cityscapes-1024-1024</code> (3,719,027 parameters, 19 urban classes) at <code>512 x 192</code> input resolution. Output logits are bilinearly interpolated back to <code>1280 x 480</code> and converted via softmax into pixel-wise class probabilities <em>P(y<sub>i</sub> = c | x)</em>, yielding predicted class <em>y&#770;<sub>i</sub> = argmax<sub>c</sub> P(y<sub>i</sub> = c | x)</em> and confidence <em>c<sub>i</sub> = max<sub>c</sub> P(y<sub>i</sub> = c | x)</em>. Our four-category robotic safety mapper translates Cityscapes classes as follows: <code>Potentially Navigable (1)</code> = <code>{road, sidewalk}</code>; <code>Potential Obstacle (2)</code> = <code>{building, wall, fence, pole, traffic light/sign, vegetation, person, rider, vehicles}</code>; <code>Conditional Navigation (3)</code> = <code>{terrain}</code>; and <code>Unknown / Caution (0)</code> = <code>{sky}</code> or any pixel with <em>c<sub>i</sub> &lt; &tau;</em> (baseline <code>&tau; = 0.60</code>). We sweep <code>&tau; &isin; {0.50, 0.60, 0.70, 0.80, 0.90}</code> to measure the safety-coverage frontier.</p>
+
+<h3>4.5 Unified Ground-Truth Evaluation Protocol</h3>
+<p class="indent">Because autonomous obstacle avoidance requires balancing navigable coverage against missed hazards, ground-truth masks are binarized into <code>Navigable = {Road, Sidewalk, Cycle_Path}</code> versus <code>Obstacle/Other = {Other}</code>. We compute Pixel Accuracy, class-specific Intersection-over-Union (Jaccard Index, <code>IoU = TP / (TP + FP + FN + 1e-12)</code>) for both Navigable and Obstacle pixels, Macro mIoU, and Obstacle Precision, Recall, and F1-Score. Crucially, because unsupervised clusters have arbitrary IDs, we evaluate K-Means, DBSCAN, and MobileNetV2+K-Means via <em>per-image majority-vote oracle cluster-to-binary alignment</em> (representing a generous upper bound on cluster separability), whereas Random Forest and SegFormer-B0 receive zero oracle access and are evaluated purely out-of-sample.</p>
+
+<h2>5. Empirical Results and Cross-Model Analysis</h2>
+<h3>5.1 Classical Clustering Diagnostics and Single-Cluster Collapse</h3>
+<p class="indent">Table 2 summarizes held-out test performance across all six tuned classical clustering configurations. The results expose a critical methodological pitfall of relying solely on internal validation scores. On <code>rgb</code> and <code>rgb_xy</code>, DBSCAN reports positive Silhouette values (0.113 and 0.123) and low Davies-Bouldin scores (1.025 and 1.100), yet its <code>largest_cluster_share</code> reveals catastrophic collapse: <strong>98.17% to 98.77% of all pixels merge into a single monolithic cluster</strong>, leaving fewer than 2% of pixels as tiny edge speckles or noise. Consequently, DBSCAN misses nearly all real obstacles (Obstacle F1 = 0.098-0.137). In contrast, adding spatial coordinates to K-Means (<code>rgb_xy</code>, <code>k = 8</code>) raises Silhouette from 0.309 to 0.371 and cuts Davies-Bouldin from 1.311 to 0.905 while maintaining balanced spatial partitions (largest cluster share 19.31%). Even so, K-Means achieves its 0.656 Obstacle F1 strictly via per-image oracle label assignment; visually (Figure 4), K-Means splits uniform sunlit and tree-shaded sidewalk tiles into disjoint clusters that cannot be mapped reliably to obstacles without ground truth.</p>
+
+<div class="table-wrap">
+  <div class="table-cap"><strong>Table 2.</strong> <em>Classical Unsupervised Clustering Held-Out Diagnostics (Mean Across 40 Official Test Frames)</em></div>
+  <table>
+  <thead>
+    <tr>
+      <th>Algorithm</th>
+      <th>Feature Mode</th>
+      <th>Dev-Tuned Param</th>
+      <th>Silhouette</th>
+      <th>Davies-Bouldin</th>
+      <th>Eff. Clusters</th>
+      <th>Largest Cluster</th>
+      <th>Oracle Obs F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>DBSCAN</td><td><code>pooled</code></td><td><code>(0.03, 10)</code></td><td>0.013</td><td>1.450</td><td>2.95</td><td>98.57%</td><td>0.137</td></tr>
+<tr><td>DBSCAN</td><td><code>rgb</code></td><td><code>(0.03, 10)</code></td><td>0.113</td><td>1.025</td><td>1.80</td><td>98.77%</td><td>0.121</td></tr>
+<tr><td>DBSCAN</td><td><code>rgb_xy</code></td><td><code>(0.06, 10)</code></td><td>0.123</td><td>1.100</td><td>2.27</td><td>98.17%</td><td>0.098</td></tr>
+<tr><td>KMeans</td><td><code>pooled</code></td><td><code>3</code></td><td>0.272</td><td>1.425</td><td>3.00</td><td>49.08%</td><td>0.276</td></tr>
+<tr><td>KMeans</td><td><code>rgb</code></td><td><code>3</code></td><td>0.309</td><td>1.311</td><td>3.00</td><td>49.00%</td><td>0.287</td></tr>
+<tr><td>KMeans</td><td><code>rgb_xy</code></td><td><code>8</code></td><td>0.371</td><td>0.905</td><td>8.00</td><td>19.31%</td><td>0.656</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>5.2 Unified Five-Paradigm Quantitative Benchmark</h3>
+<p class="indent">Table 3 and Figure 3 consolidate all five model paradigms evaluated on the same 40 geographically separated test frames. Three decisive empirical patterns emerge across accuracy, collision-safety recall, and CPU inference throughput:</p>
+
+<div class="table-wrap">
+  <div class="table-cap"><strong>Table 3.</strong> <em>Unified Cross-Model Benchmark on 40 Official Area-Based Held-Out Test Frames</em></div>
+  <table>
+  <thead>
+    <tr>
+      <th>Model</th>
+      <th>Evaluation Paradigm</th>
+      <th>Pixel Acc</th>
+      <th>Nav IoU</th>
+      <th>Obs IoU</th>
+      <th>Macro mIoU</th>
+      <th>Obs Prec</th>
+      <th>Obs Rec</th>
+      <th>Obs F1</th>
+      <th>CPU Latency (FPS)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>K-Means (rgb_xy)</strong></td><td>Unsupervised (Oracle Align)</td><td>93.63%</td><td>0.925</td><td>0.558</td><td>0.742</td><td>0.677</td><td>0.654</td><td>0.656</td><td>82.5 ms (12.1)</td></tr>
+<tr><td><strong>DBSCAN (pooled)</strong></td><td>Unsupervised (Oracle Align)</td><td>85.72%</td><td>0.856</td><td>0.108</td><td>0.482</td><td>0.641</td><td>0.109</td><td>0.137</td><td>159.3 ms (6.3)</td></tr>
+<tr><td><strong>MobileNetV2 + PCA + K-Means</strong></td><td>CNN+Unsupervised (Oracle Align)</td><td>85.88%</td><td>0.847</td><td>0.117</td><td>0.482</td><td>0.277</td><td>0.151</td><td>0.175</td><td>430.6 ms (2.3)</td></tr>
+<tr><td><strong>MobileNetV2_XY + PCA + K-Means</strong></td><td>CNN+Unsupervised (Oracle Align)</td><td>85.97%</td><td>0.848</td><td>0.122</td><td>0.485</td><td>0.291</td><td>0.156</td><td>0.182</td><td>428.6 ms (2.3)</td></tr>
+<tr><td><strong>Random Forest (12-Feat In-Domain)</strong></td><td>In-Domain Supervised</td><td>88.60%</td><td>0.869</td><td>0.512</td><td>0.691</td><td>0.612</td><td>0.796</td><td>0.647</td><td>44.8 ms (22.3)</td></tr>
+<tr><td><strong>SegFormer-B0 (Raw Zero-Shot)</strong></td><td>Zero-Shot Pretrained ViT</td><td>95.77%</td><td>0.950</td><td>0.727</td><td>0.839</td><td>0.897</td><td>0.805</td><td>0.826</td><td>76.4 ms (13.1)</td></tr>
+<tr><td><strong>SegFormer-B0 + Safety Gate (0.60)</strong></td><td>Zero-Shot ViT + Safety Gate</td><td>95.27%</td><td>0.944</td><td>0.711</td><td>0.827</td><td>0.800</td><td>0.870</td><td>0.812</td><td>86.1 ms (11.6)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<ol>
+  <li><strong>Pretrained SegFormer-B0 Dominates Semantic Perception Quality:</strong> Zero-shot <code>SegFormer-B0 (Raw)</code> achieves the highest Pixel Accuracy (95.77%), Navigable IoU (0.950), Obstacle IoU (0.727), Macro mIoU (0.839), and Obstacle F1 (0.826) while executing in 76.4 ms per frame (13.1 FPS on CPU). Unlike unsupervised methods, SegFormer-B0 learns multi-scale global context from Cityscapes, allowing it to ignore harsh tree shadows across pavement (Figure 4, Test #0) and cleanly trace sidewalk-to-vegetation and curb boundaries (Test #263).</li>
+  <li><strong>Frozen CNN Feature Clustering Underperforms Classical Spatial K-Means:</strong> Contrary to the initial intuition that pretrained deep features automatically improve clustering, <code>MobileNetV2 + PCA(16) + K-Means(5)</code> degrades Obstacle F1 to 0.175 (0.182 with spatial XY) at the slowest CPU latency (428.6 ms / 2.3 FPS). As Figure 4 confirms, early-to-mid convolutional filters (<code>block_3_expand_relu</code>) encode fine-grained brick edges, leaf textures, and tactile paving bumps rather than object identity, producing speckled checkerboard clusters across uniform walkways.</li>
+  <li><strong>In-Domain Supervised Random Forest Leads CPU Speed and Local Class Awareness:</strong> Running in just 44.8 ms (22.3 FPS on CPU), our 12-feature Random Forest achieves 79.62% true out-of-sample Obstacle Recall (outperforming every unsupervised method even with oracle access) and 0.691 Macro mIoU without deep neural inference. Figure 5B reveals that <code>Hue</code> (0.233), vertical perspective coordinate <code>Y_pos</code> (0.117), <code>Saturation</code> (0.104), <code>Blue</code> (0.101), and <code>Local_Std</code> texture (0.077) drive pixel decisions. In full 4-class evaluation (Figure 5C), Random Forest attains Sidewalk IoU 0.630 (F1 0.773), Other IoU 0.502 (F1 0.668), Cycle_Path IoU 0.326 (F1 0.492), and Road IoU 0.256 (F1 0.407), proving it can distinguish red-painted cycle paths from grey sidewalks (a distinction absent from Cityscapes), though pixel-wise classification still exhibits spatial speckle compared to SegFormer's transformer receptive field.</li>
+</ol>
+
+<div class="fig-block">
+  <img src="../results/figures/fig3_cross_model_benchmark.png" alt="Quantitative benchmark across five segmentation paradigms">
+  <div class="fig-cap"><strong>Figure 3.</strong> Quantitative held-out benchmark across all five model paradigms (40 official area-based test frames): (A) Navigable vs. Obstacle IoU, (B) Collision-Safety Obstacle Recall and F1, and (C) CPU Speed-Accuracy Pareto frontier.</div>
+</div>
+
+<div class="fig-block">
+  <img src="../results/figures/fig4_qualitative_model_comparison.png" alt="Qualitative visual comparison across five models vs ground-truth masks">
+  <div class="fig-cap"><strong>Figure 4.</strong> Side-by-side visual comparison across four diverse held-out scenes (uniform 8:3 aspect ratio). DBSCAN collapses into monolithic regions, K-Means fragments shadows, MobileNetV2+K-Means produces texture speckles, Random Forest captures coarse 4-class geometry with noise, and SegFormer-B0 produces crisp, coherent navigation masks closely matching ground truth.</div>
+</div>
+
+<h3>5.3 Confidence-Gated Safety Mapping and Threshold Sensitivity</h3>
+<p class="indent">Table 4 and Figure 5A quantify the operational impact of Manuel's confidence-gated safety mapper on SegFormer-B0 across threshold sweep <code>&tau; &isin; [0.50, 0.90]</code>. At the baseline threshold <code>&tau; = 0.60</code>, mean prediction confidence is 94.03% and scene pixels partition cleanly into <strong>83.73% Potentially Navigable</strong>, <strong>8.67% Potential Obstacle</strong>, <strong>2.27% Conditional Terrain</strong>, and <strong>5.33% Unknown abstention</strong>. Crucially, treating low-confidence pixels as conservative caution zones boosts <strong>Obstacle Recall by +6.53 percentage points</strong> (from 80.49% raw to 87.02% gated) at a modest cost of only 0.006 Navigable IoU (0.950 to 0.944). Tightening the gate to <code>&tau; = 0.90</code> raises Obstacle Recall to <strong>93.62%</strong> while routing 16.93% of pixels to Unknown, giving robotics engineers a transparent, tunable dial between maximum throughput and ultra-conservative collision avoidance in crowded or poorly lit corridors.</p>
+
+<div class="table-wrap">
+  <div class="table-cap"><strong>Table 4.</strong> <em>SegFormer-B0 Confidence Safety-Gate Threshold Sensitivity Sweep (40 Official Test Frames)</em></div>
+  <table>
+  <thead>
+    <tr>
+      <th>Threshold (&tau;)</th>
+      <th>Unknown (%)</th>
+      <th>Navigable (%)</th>
+      <th>Pixel Acc</th>
+      <th>Nav IoU</th>
+      <th>Obs IoU</th>
+      <th>Obs Prec</th>
+      <th>Obs Recall</th>
+      <th>Obs F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>0.50</td><td>2.47%</td><td>85.18%</td><td>95.84%</td><td>0.951</td><td>0.737</td><td>0.863</td><td><strong>0.841</strong></td><td>0.833</td></tr>
+<tr><td>0.60</td><td>5.33%</td><td>83.73%</td><td>95.27%</td><td>0.944</td><td>0.711</td><td>0.800</td><td><strong>0.870</strong></td><td>0.812</td></tr>
+<tr><td>0.70</td><td>8.39%</td><td>82.11%</td><td>94.47%</td><td>0.934</td><td>0.690</td><td>0.755</td><td><strong>0.896</strong></td><td>0.795</td></tr>
+<tr><td>0.80</td><td>11.94%</td><td>80.03%</td><td>93.10%</td><td>0.917</td><td>0.658</td><td>0.704</td><td><strong>0.918</strong></td><td>0.769</td></tr>
+<tr><td>0.90</td><td>16.93%</td><td>76.84%</td><td>90.47%</td><td>0.883</td><td>0.600</td><td>0.630</td><td><strong>0.936</strong></td><td>0.722</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="fig-block">
+  <img src="../results/figures/fig5_diagnostics_and_ablation.png" alt="SegFormer safety gate sweep, RF feature importance, and 4-class confusion matrix">
+  <div class="fig-cap"><strong>Figure 5.</strong> Model diagnostic suite: (A) SegFormer-B0 confidence threshold sweep demonstrating monotonic Obstacle Recall gains as low-confidence pixels route to Unknown, (B) in-domain Random Forest Gini feature importances led by Hue and vertical position (Y_pos), and (C) normalized 4-class Random Forest confusion matrix highlighting Sidewalk/Other accuracy versus Cycle_Path confusion.</div>
+</div>
+
+<h2>6. Failure-Mode Critique, Domain Shift, and Engineering Limitations</h2>
+<p class="indent">Evaluating best-case and worst-case predictions reveals specific failure mechanisms that must be addressed before unsupervised field deployment. Figure 6 contrasts SegFormer-B0's strongest obstacle-detection frame (Test #562, Obstacle F1 = 0.98, Navigable IoU = 0.98) against its lowest Obstacle F1 frame (Test #158, Obstacle F1 = 0.17, Navigable IoU = 0.98).</p>
+
+<div class="fig-block">
+  <img src="../results/figures/fig6_failure_mode_diagnostics.png" alt="Failure-mode diagnostic comparison of worst and best SegFormer frames">
+  <div class="fig-cap"><strong>Figure 6.</strong> Failure-mode and uncertainty diagnostic comparison. Top row (Test #158): SegFormer accurately segments the navigable path (Nav IoU = 0.98) across a red cycle lane, while low obstacle pixel mass (a single small bollard at top-right) depresses Obstacle F1 even though softmax confidence visibly dips around the curb and bollard. Bottom row (Test #562): SegFormer cleanly isolates a parked motorcycle, curb foliage, and distant bollard (Obs F1 = 0.98).</div>
+</div>
+
+<p class="indent">Four concrete technical limitations emerged across our investigation:</p>
+<ul>
+  <li><strong>Cross-Domain Perspective and Taxonomy Shift:</strong> Cityscapes was captured from car-height automotive dashcams on German city streets, whereas our robot camera sits roughly 0.4-0.6 m above campus sidewalks. Consequently, SegFormer-B0 occasionally mislabels low bollards as <code>person</code> (still safely triggering Obstacle, though semantically wrong), misclassifies low ground-level curb rails as <code>road</code>, and lacks a native <code>Cycle_Path</code> class (collapsing red cycle lanes into generic road/sidewalk).</li>
+  <li><strong>High-Frequency Boundary Uncertainty on Sparse Small Obstacles:</strong> When an obstacle occupies fewer than 1% of frame pixels (such as a narrow post in Test #158), even minor boundary dilation causes sharp drops in Obstacle F1, though Figure 6 confirms the softmax confidence heatmap drops specifically along the bollard and curb edge, validating confidence gating as an effective anomaly detector.</li>
+  <li><strong>Single-Frame Partial Observability:</strong> Frame-by-frame semantic segmentation provides no temporal velocity estimate for approaching pedestrians, scooters, or bicycles, nor metric distance to curbs (monocular scale ambiguity).</li>
+  <li><strong>Edge Compute and Latency Ceiling:</strong> On desktop CPU, SegFormer-B0 runs at 11.6 FPS (86.1 ms/frame). While viable for slow walking-speed sidewalk robots (~1.0-1.5 m/s), embedded ARM CPUs without neural acceleration would run substantially slower, making GPU/NPU quantization essential for production fleets.</li>
+</ul>
+
+<h2>7. Conclusions, Business Value, and Next-Step Roadmap</h2>
+<p class="indent">This investigation demonstrated through rigorous, leakage-free experimentation across 9,795 real mobile robot frames that semantic perception quality depends far more on learned multi-scale representations and uncertainty-aware safety engineering than on raw pixel clustering heuristics. Classical unsupervised clustering (DBSCAN and K-Means) and frozen convolutional clustering (MobileNetV2 + PCA + K-Means) fail to separate outdoor shadows and textures from genuine collision hazards. Lightweight in-domain supervised learning (Random Forest) provides an interpretable, high-speed CPU baseline (22.3 FPS, 79.6% Obstacle Recall) capable of native 4-class sidewalk/cycle-lane classification, while zero-shot <strong>SegFormer-B0 paired with our confidence-gated navigation mapper</strong> delivers the strongest operational safety and perception fidelity (95.27% pixel accuracy, 0.944 Navigable IoU, 87.02% Obstacle Recall at <code>&tau; = 0.60</code>).</p>
+
+<p class="indent">From a business and robotics product perspective, adopting a pretrained lightweight transformer with explicit abstention gating cuts annotation ramp-up costs dramatically while establishing auditable safety thresholds for urban sidewalk operations. To move from validated prototype to field-ready deployment, Group 5 recommends a structured three-phase engineering roadmap:</p>
+
+<ol>
+  <li><strong>Phase 1 - In-Domain Fine-Tuning (Weeks 1-3):</strong> Replace SegFormer-B0's 19-class Cityscapes decoder head with a 4-class head (<code>Other, Road, Sidewalk, Cycle_Path</code>) and fine-tune directly on all 8,539 official <code>train/labels</code> frames using class-weighted cross-entropy plus Dice/Lovasz loss to eliminate car-height domain shift and restore native cycle-lane compliance.</li>
+  <li><strong>Phase 2 - Edge Quantization and Temporal Stabilization (Weeks 4-6):</strong> Export fine-tuned weights to ONNX and FP16/INT8 TensorRT on embedded edge hardware (such as NVIDIA Jetson Orin Nano) targeting &gt;30 FPS inference, paired with lightweight multi-frame temporal smoothing to eliminate single-frame flicker.</li>
+  <li><strong>Phase 3 - Multi-Sensor Fusion and Action-Shielded Control (Weeks 7-10):</strong> Fuse visual confidence-gated navigation masks with low-cost 2D LiDAR or stereo depth cameras for metric obstacle range, and integrate the <code>Unknown</code> confidence mask directly into an action-shielded reinforcement learning or model-predictive controller that automatically reduces speed whenever forward path uncertainty rises.</li>
+</ol>
+
+<!-- ==================== REFERENCES ==================== -->
+<div class="page-break"></div>
+<h2>References</h2>
+<div class="ref-item">Berkanhoke. (2025). <em>Mobile robot segmentation dataset</em> [Data set]. Kaggle. https://www.kaggle.com/datasets/berkanhoke/mobile-robot-segmentation-dataset</div>
+<div class="ref-item">Breiman, L. (2001). Random forests. <em>Machine Learning</em>, 45(1), 5-32. https://doi.org/10.1023/A:1010933404324</div>
+<div class="ref-item">Cordts, M., Omran, M., Ramos, S., Rehfeld, T., Enzweiler, M., Benenson, R., Franke, U., Roth, S., &amp; Schiele, B. (2016). The Cityscapes dataset for semantic urban scene understanding. In <em>Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</em> (pp. 3213-3223). IEEE. https://doi.org/10.1109/CVPR.2016.350</div>
+<div class="ref-item">Davies, D. L., &amp; Bouldin, D. W. (1979). A cluster separation measure. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, PAMI-1(2), 224-227. https://doi.org/10.1109/TPAMI.1979.4766909</div>
+<div class="ref-item">Ester, M., Kriegel, H.-P., Sander, J., &amp; Xu, X. (1996). A density-based algorithm for discovering clusters in large spatial databases with noise. In <em>Proceedings of the Second International Conference on Knowledge Discovery and Data Mining (KDD)</em> (pp. 226-231). AAAI Press.</div>
+<div class="ref-item">Google. (2026). <em>Gemini</em> [Large language model]. https://gemini.google.com/</div>
+<div class="ref-item">Lloyd, S. P. (1982). Least squares quantization in PCM. <em>IEEE Transactions on Information Theory</em>, 28(2), 129-137. https://doi.org/10.1109/TIT.1982.1056489</div>
+<div class="ref-item">MacQueen, J. (1967). Some methods for classification and analysis of multivariate observations. In <em>Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability</em> (Vol. 1, pp. 281-297). University of California Press.</div>
+<div class="ref-item">Poole, D. L., &amp; Mackworth, A. K. (2023). <em>Artificial intelligence: Foundations of computational agents</em> (3rd ed.). Cambridge University Press.</div>
+<div class="ref-item">Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. <em>Journal of Computational and Applied Mathematics</em>, 20, 53-65. https://doi.org/10.1016/0377-0427(87)90125-7</div>
+<div class="ref-item">Sandler, M., Howard, A., Zhu, M., Zhmoginov, A., &amp; Chen, L.-C. (2018). MobileNetV2: Inverted residuals and linear bottlenecks. In <em>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em> (pp. 4510-4520). IEEE. https://doi.org/10.1109/CVPR.2018.00474</div>
+<div class="ref-item">Xie, E., Wang, W., Yu, Z., Anandkumar, A., Alvarez, J. M., &amp; Luo, P. (2021). SegFormer: Simple and efficient design for semantic segmentation with transformers. In <em>Advances in Neural Information Processing Systems (NeurIPS)</em> (Vol. 34, pp. 12077-12090). Curran Associates.</div>
+
+<!-- ==================== APPENDIX A: PARTICIPANTS & CONTRIBUTIONS ==================== -->
+<div class="page-break"></div>
+<h2>Appendix A: Team Member Contributions and Public Repository Artifacts</h2>
+<p>In accordance with AAI-501 Assignment 7.2 requirements, Table A1 details the specific responsibilities and deliverables executed by Group 5 participants. All reproducible source code, executed notebook outputs, CSV metrics tables, and 300-DPI figures are publicly hosted at <strong>https://github.com/mvillarreal-usd/FinalProject_AAI-501</strong>.</p>
+
+<div class="table-wrap">
+  <div class="table-cap"><strong>Table A1.</strong> <em>AAI-501 Group 5 Participant Roles and Detailed Project Contributions</em></div>
+  <table>
+  <thead>
+    <tr>
+      <th>Team Member</th>
+      <th>Primary Role</th>
+      <th>Detailed Technical, Analytical, and Deliverable Contributions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Manuel Amadeo Villarreal</strong></td>
+      <td>Project Lead &amp; Core Modeling Architect</td>
+      <td>Initiated and proposed the autonomous mobile robot semantic segmentation research topic; established and hosted the team GitHub repository (<code>mvillarreal-usd/FinalProject_AAI-501</code>); implemented initial Kaggle dataset ingestion and EDA; developed the classical unsupervised clustering pipelines (K-Means and DBSCAN across RGB, RGB+XY, and pooled features), pretrained MobileNetV2 + PCA + K-Means hybrid, and zero-shot SegFormer-B0 inference with the four-category confidence-gated navigation safety mapper; co-led final presentation design and recording.</td>
+    </tr>
+    <tr>
+      <td><strong>Anthony S. Candelas</strong></td>
+      <td>Validation, Supervised Modeling &amp; Documentation Lead</td>
+      <td>Authored the Module 4 status update and living technical report framework; audited and hardened notebook reproducibility (fixed global seed anchoring, function shadowing, stale evaluation tables, and PEP 8 compliance); aligned all 9,795 frames to official non-leaking area-based train/test ground-truth masks; implemented the 12-feature in-domain supervised Random Forest baseline, unified five-paradigm ground-truth benchmark (IoU, Obstacle Recall/F1, 4-class confusion matrix), and SegFormer confidence threshold sweep; authored the repository README, APA 7th Edition technical report, presentation slides, speaking script, and co-presented final deliverables.</td>
+    </tr>
+    <tr>
+      <td><strong>Kara Coursey</strong></td>
+      <td>Assigned Group 5 Member <em>(Finalize After Dec 6 Team Review)</em></td>
+      <td><em>[Draft placeholder: update with verified final presentation/review contributions following the December 6, 2026 team meeting prior to final Canvas submission.]</em></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Public Repository &amp; Reproducibility Verification</h3>
+<ul>
+  <li><strong>Public GitHub URL:</strong> https://github.com/mvillarreal-usd/FinalProject_AAI-501</li>
+  <li><strong>Primary Executed Notebook:</strong> <code>AAI501_Final_Project.ipynb</code> (26 cells, sequential clean execution from top to bottom with zero errors, <code>SEED = 42</code>).</li>
+  <li><strong>Machine-Readable Experiment Artifacts:</strong> <code>results/experiment_summary.json</code>, <code>results/unified_benchmark_summary.csv</code>, <code>results/segformer_threshold_sweep.csv</code>, <code>results/rf_4class_metrics.csv</code>, and 6 high-resolution figures in <code>results/figures/</code>.</li>
+  <li><strong>Dependency Manifest:</strong> <code>requirements.txt</code> (tested in isolated Python virtual environment).</li>
+</ul>
+
+</body>
+</html>
