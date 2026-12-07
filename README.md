@@ -6,6 +6,28 @@
 **Project Lead / Repository Originator:** Manuel Amadeo Villarreal  
 **Co-Author (Validation, Supervised Baseline & Documentation):** Anthony S. Candelas  
 **Additional Assigned Member:** Kara Coursey *(contribution record finalized prior to submission)*  
+**Branch:** `feature/validation-and-deliverables` *(separate review branch leaving `main` untouched until team sign-off)*  
+
+---
+
+## Branch Contents & Deliverables Quick-Start Guide
+
+This branch packages the synchronized Group 5 Final Project deliverables produced from a single deterministic execution (`SEED = 42`) of `AAI501_Final_Project.ipynb`, keeping `main` intact for team review prior to merge:
+
+| Deliverable | Repository Path | How to View / Use |
+| :--- | :--- | :--- |
+| **APA 7th Edition Final Report (PDF)** | [`docs/Final-Project-Report-Team-5.pdf`](docs/Final-Project-Report-Team-5.pdf) | **Renders inline on GitHub** (10 pages excluding Appendix A; 11 pages total) |
+| **Presentation Slides (GitHub-Readable PDF)** | [`docs/Final-Project-Presentation-Team-5.pdf`](docs/Final-Project-Presentation-Team-5.pdf) | **Renders inline on GitHub** (15 widescreen slides; no PowerPoint install needed to review) |
+| **Presentation Slides (Editable PowerPoint)** | [`docs/Final-Project-Presentation-Team-5.pptx`](docs/Final-Project-Presentation-Team-5.pptx) | Download to paste final YouTube/Vimeo video URL on Slide 1 and present live |
+| **Timed Speaking Script (~21 Min)** | [`docs/Final_Project_Presentation_Script_Team_5.md`](docs/Final_Project_Presentation_Script_Team_5.md) | **Renders inline on GitHub** (2,781 words, 50/50 Manuel & Anthony split for 20-30 min rubric) |
+| **Executed Master Notebook** | [`AAI501_Final_Project.ipynb`](AAI501_Final_Project.ipynb) | 26 cells, 0 errors, PEP 8 / IEEE 754 compliant, official area-based ground-truth evaluation |
+| **Notebook HTML Snapshot** | [`results/AAI501_Final_Project.html`](results/AAI501_Final_Project.html) | Self-contained HTML render of all executed cells and plots |
+| **Verified Metrics & 300-DPI Figures** | [`results/`](results/) & [`results/figures/`](results/figures/) | All CSV tables (`unified_benchmark_summary.csv`, `rf_tuning_results.csv`, `rf_feature_ablation.csv`, `segformer_threshold_sweep.csv`) and `fig1`-`fig6` |
+
+> **Pre-Merge / Pre-Submission Notes for Group 5 Review:**
+> 1. Paste the recorded **YouTube / Vimeo link** into the gold banner on **Slide 1** of `Final-Project-Presentation-Team-5.pptx` (and re-export the companion PDF).
+> 2. Finalize **Kara Coursey's** contribution row in **Report Appendix A** and **Slide 15** after the team meeting.
+> 3. Reconcile any additional local revisions from Manuel before merging into `main` so the code, report, slides, and recorded video share one unified dataset of numbers.
 
 ---
 
@@ -75,9 +97,10 @@ FinalProject_AAI-501/
 ├── requirements.txt                        # Reproducible Python dependency list
 ├── .gitignore                              # Excludes .venv, data, cached weights, temp files
 ├── docs/
-│   ├── Final-Project-Report-Team-5.pdf     # APA 7th Edition Technical Report (10 pages + Appendix A)
-│   ├── Final-Project-Report-Team-5.html    # Source HTML for report compilation
-│   ├── Final-Project-Presentation-Team-5.pptx  # Editable 15-slide team presentation deck
+│   ├── Final-Project-Report-Team-5.pdf          # APA 7th Edition Technical Report (10 pages + Appendix A; renders inline on GitHub)
+│   ├── Final-Project-Report-Team-5.html         # Source HTML for report compilation
+│   ├── Final-Project-Presentation-Team-5.pdf    # 15-slide presentation deck PDF (renders inline on GitHub)
+│   ├── Final-Project-Presentation-Team-5.pptx   # Editable 15-slide team presentation deck
 │   └── Final_Project_Presentation_Script_Team_5.md  # Timed ~21-min speaking script (20-30 min rubric)
 └── results/
     ├── AAI501_Final_Project.html           # Rendered HTML export of executed notebook
@@ -141,7 +164,12 @@ In accordance with University of San Diego AAI-501 guidelines, Google Gemini was
 - Berkanhoke. (2025). *Mobile robot segmentation dataset* [Data set]. Kaggle. https://www.kaggle.com/datasets/berkanhoke/mobile-robot-segmentation-dataset
 - Breiman, L. (2001). Random forests. *Machine Learning*, 45(1), 5-32.
 - Cordts, M., et al. (2016). The Cityscapes dataset for semantic urban scene understanding. *CVPR*, 3213-3223.
+- Davies, D. L., & Bouldin, D. W. (1979). A cluster separation measure. *IEEE TPAMI*, PAMI-1(2), 224-227.
 - Ester, M., Kriegel, H.-P., Sander, J., & Xu, X. (1996). A density-based algorithm for discovering clusters in large spatial databases with noise. *KDD*, 226-231.
+- Google. (2026). *Gemini* [Large language model]. https://gemini.google.com/
+- Lloyd, S. P. (1982). Least squares quantization in PCM. *IEEE Transactions on Information Theory*, 28(2), 129-137.
 - MacQueen, J. (1967). Some methods for classification and analysis of multivariate observations. *Fifth Berkeley Symposium*, 1, 281-297.
+- Poole, D. L., & Mackworth, A. K. (2023). *Artificial intelligence: Foundations of computational agents* (3rd ed.). Cambridge University Press.
+- Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. *JCAM*, 20, 53-65.
 - Sandler, M., Howard, A., Zhu, M., Zhmoginov, A., & Chen, L.-C. (2018). MobileNetV2: Inverted residuals and linear bottlenecks. *CVPR*, 4510-4520.
 - Xie, E., Wang, W., Yu, Z., Anandkumar, A., Alvarez, J. M., & Luo, P. (2021). SegFormer: Simple and efficient design for semantic segmentation with transformers. *NeurIPS*, 34, 12077-12090.
