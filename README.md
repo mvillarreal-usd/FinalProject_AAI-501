@@ -8,7 +8,7 @@
 - **Anthony S. Candelas** (Validation, Supervised Modeling & Documentation Lead)
 - **Kara Coursey** (Literature Synthesis, Narrative Drafting & Systems Review Lead)
 
-**Branch:** `feature/validation-and-deliverables` *(separate review branch leaving `main` untouched until team sign-off)*  
+**Branch:** `feature/validation-and-deliverables` 
 
 ---
 
@@ -27,10 +27,6 @@ This branch packages the synchronized Group 5 Final Project deliverables produce
 | **Verified Metrics & 300-DPI Figures** | [`results/`](results/) & [`results/figures/`](results/figures/) | All CSV tables (`unified_benchmark_summary.csv`, `rf_tuning_results.csv`, `rf_feature_ablation.csv`, `segformer_threshold_sweep.csv`) and `fig1`-`fig6` |
 | **Earlier Working Narrative Draft (Archived Reference)** | [`docs/final project draft.pdf`](docs/final%20project%20draft.pdf) | Retained untouched for team visibility; its conceptual framing is merged into the canonical report (`Final-Project-Report-Team-5.pdf`) with updated verified 5-paradigm metrics |
 
-> **Pre-Merge / Pre-Submission Notes for Group 5 Review:**
-> 1. Record the ~21-22 minute 3-person presentation following [`docs/Final_Project_Presentation_Script_Team_5.md`](docs/Final_Project_Presentation_Script_Team_5.md), upload to YouTube (Unlisted) or Vimeo, and paste the live URL into the gold banner on **Slide 1** of `Final-Project-Presentation-Team-5.pptx` (then re-export the companion PDF).
-> 2. Use [`docs/Final-Project-Report-Team-5.pdf`](docs/Final-Project-Report-Team-5.pdf) as the canonical submission report (do not confuse with the earlier working draft `docs/final project draft.pdf`, retained untouched for team history).
-> 3. Reconcile any final local checks before merging into `main` so the code, report, slides, and recorded video share one unified dataset of verified numbers.
 
 ---
 
