@@ -3,9 +3,11 @@
 **Course:** AAI-501: Introduction to Artificial Intelligence and Machine Learning  
 **Institution:** Shiley-Marcos School of Engineering, University of San Diego  
 **Team:** AAI-501 Group 5  
-**Project Lead / Repository Originator:** Manuel Amadeo Villarreal  
-**Co-Author (Validation, Supervised Baseline & Documentation):** Anthony S. Candelas  
-**Additional Assigned Member:** Kara Coursey *(contribution record finalized prior to submission)*  
+**Authors (Equal Presentation & Collaborative Delivery):**
+- **Manuel Amadeo Villarreal** (Project Lead & Core Modeling Architect)
+- **Anthony S. Candelas** (Validation, Supervised Modeling & Documentation Lead)
+- **Kara Coursey** (Literature Synthesis, Narrative Drafting & Systems Review Lead)
+
 **Branch:** `feature/validation-and-deliverables` *(separate review branch leaving `main` untouched until team sign-off)*  
 
 ---
@@ -16,18 +18,19 @@ This branch packages the synchronized Group 5 Final Project deliverables produce
 
 | Deliverable | Repository Path | How to View / Use |
 | :--- | :--- | :--- |
-| **APA 7th Edition Final Report (PDF)** | [`docs/Final-Project-Report-Team-5.pdf`](docs/Final-Project-Report-Team-5.pdf) | **Renders inline on GitHub** (10 pages excluding Appendix A; 11 pages total) |
-| **Presentation Slides (GitHub-Readable PDF)** | [`docs/Final-Project-Presentation-Team-5.pdf`](docs/Final-Project-Presentation-Team-5.pdf) | **Renders inline on GitHub** (15 widescreen slides; no PowerPoint install needed to review) |
+| **Canonical APA 7th Edition Final Report (PDF)** | [`docs/Final-Project-Report-Team-5.pdf`](docs/Final-Project-Report-Team-5.pdf) | **Renders inline on GitHub** (canonical merged report: 10 pages excluding Appendix A; 11 pages total, incorporating all three teammates' framing and synchronized to the executed 5-paradigm notebook) |
+| **Presentation Slides (GitHub-Readable PDF)** | [`docs/Final-Project-Presentation-Team-5.pdf`](docs/Final-Project-Presentation-Team-5.pdf) | **Renders inline on GitHub** (15 widescreen slides, equal 5/5/5 presenter split across Manuel, Kara, and Anthony; no PowerPoint install needed) |
 | **Presentation Slides (Editable PowerPoint)** | [`docs/Final-Project-Presentation-Team-5.pptx`](docs/Final-Project-Presentation-Team-5.pptx) | Download to paste final YouTube/Vimeo video URL on Slide 1 and present live |
-| **Timed Speaking Script (~21 Min)** | [`docs/Final_Project_Presentation_Script_Team_5.md`](docs/Final_Project_Presentation_Script_Team_5.md) | **Renders inline on GitHub** (2,781 words, 50/50 Manuel & Anthony split for 20-30 min rubric) |
+| **Timed 3-Way Speaking Script (~22 Min)** | [`docs/Final_Project_Presentation_Script_Team_5.md`](docs/Final_Project_Presentation_Script_Team_5.md) | **Renders inline on GitHub** (equal 1/3 split: 5 slides / ~7.3 min each for Manuel, Kara, and Anthony with only 5 handoffs; cleanly inside the 20-30 min rubric) |
 | **Executed Master Notebook** | [`AAI501_Final_Project.ipynb`](AAI501_Final_Project.ipynb) | 26 cells, 0 errors, PEP 8 / IEEE 754 compliant, official area-based ground-truth evaluation |
 | **Notebook HTML Snapshot** | [`results/AAI501_Final_Project.html`](results/AAI501_Final_Project.html) | Self-contained HTML render of all executed cells and plots |
 | **Verified Metrics & 300-DPI Figures** | [`results/`](results/) & [`results/figures/`](results/figures/) | All CSV tables (`unified_benchmark_summary.csv`, `rf_tuning_results.csv`, `rf_feature_ablation.csv`, `segformer_threshold_sweep.csv`) and `fig1`-`fig6` |
+| **Earlier Working Narrative Draft (Archived Reference)** | [`docs/final project draft.pdf`](docs/final%20project%20draft.pdf) | Retained untouched for team visibility; its conceptual framing is merged into the canonical report (`Final-Project-Report-Team-5.pdf`) with updated verified 5-paradigm metrics |
 
 > **Pre-Merge / Pre-Submission Notes for Group 5 Review:**
-> 1. Paste the recorded **YouTube / Vimeo link** into the gold banner on **Slide 1** of `Final-Project-Presentation-Team-5.pptx` (and re-export the companion PDF).
-> 2. Finalize **Kara Coursey's** contribution row in **Report Appendix A** and **Slide 15** after the team meeting.
-> 3. Reconcile any additional local revisions from Manuel before merging into `main` so the code, report, slides, and recorded video share one unified dataset of numbers.
+> 1. Record the ~21-22 minute 3-person presentation following [`docs/Final_Project_Presentation_Script_Team_5.md`](docs/Final_Project_Presentation_Script_Team_5.md), upload to YouTube (Unlisted) or Vimeo, and paste the live URL into the gold banner on **Slide 1** of `Final-Project-Presentation-Team-5.pptx` (then re-export the companion PDF).
+> 2. Use [`docs/Final-Project-Report-Team-5.pdf`](docs/Final-Project-Report-Team-5.pdf) as the canonical submission report (do not confuse with the earlier working draft `docs/final project draft.pdf`, retained untouched for team history).
+> 3. Reconcile any final local checks before merging into `main` so the code, report, slides, and recorded video share one unified dataset of verified numbers.
 
 ---
 
@@ -97,11 +100,12 @@ FinalProject_AAI-501/
 ├── requirements.txt                        # Reproducible Python dependency list
 ├── .gitignore                              # Excludes .venv, data, cached weights, temp files
 ├── docs/
-│   ├── Final-Project-Report-Team-5.pdf          # APA 7th Edition Technical Report (10 pages + Appendix A; renders inline on GitHub)
-│   ├── Final-Project-Report-Team-5.html         # Source HTML for report compilation
+│   ├── Final-Project-Report-Team-5.pdf          # Canonical APA 7th Edition Technical Report (10 pages + Appendix A; renders inline on GitHub)
+│   ├── Final-Project-Report-Team-5.html         # Source HTML for canonical report compilation
 │   ├── Final-Project-Presentation-Team-5.pdf    # 15-slide presentation deck PDF (renders inline on GitHub)
-│   ├── Final-Project-Presentation-Team-5.pptx   # Editable 15-slide team presentation deck
-│   └── Final_Project_Presentation_Script_Team_5.md  # Timed ~21-min speaking script (20-30 min rubric)
+│   ├── Final-Project-Presentation-Team-5.pptx   # Editable 15-slide team presentation deck (5/5/5 split)
+│   ├── Final_Project_Presentation_Script_Team_5.md  # Timed ~22-min 3-way speaking script (20-30 min rubric)
+│   └── final project draft.pdf                  # Earlier 3-page working narrative draft (retained untouched for history)
 └── results/
     ├── AAI501_Final_Project.html           # Rendered HTML export of executed notebook
     ├── experiment_summary.json             # Complete verified metrics artifact
@@ -159,7 +163,7 @@ FinalProject_AAI-501/
 
 ## 7. Academic Disclosure and References
 
-In accordance with University of San Diego AAI-501 guidelines, Google Gemini was used to assist with code refactoring suggestions, PEP 8 formatting checks, and documentation editing. Problem formulation, modeling architecture, experimental execution, and verification were led and reviewed by Manuel Amadeo Villarreal and Anthony S. Candelas.
+In accordance with University of San Diego AAI-501 guidelines, Google Gemini was used to assist with code refactoring suggestions, PEP 8 formatting checks, and documentation editing. Problem formulation, literature synthesis, modeling architecture, experimental execution, and verification were completed collaboratively by Manuel Amadeo Villarreal, Anthony S. Candelas, and Kara Coursey.
 
 - Berkanhoke. (2025). *Mobile robot segmentation dataset* [Data set]. Kaggle. https://www.kaggle.com/datasets/berkanhoke/mobile-robot-segmentation-dataset
 - Breiman, L. (2001). Random forests. *Machine Learning*, 45(1), 5-32.
