@@ -1,0 +1,20 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local dataset and cached pretrained model weights
+data/
+models/
+
+# Python and Jupyter artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+*.tmp
